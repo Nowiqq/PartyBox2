@@ -1,0 +1,163 @@
+/* =============================================================================
+   DARE NIGHT — DESIGN TOKENS
+   Jedno miejsce dla wszystkich wartości wizualnych.
+
+   Aby zmienić wygląd aplikacji, edytuj TYLKO ten plik.
+   Zmiany tutaj automatycznie propagują się do całej aplikacji.
+
+   Figma: użyj pluginu "Tokens Studio for Figma" lub "CSS Variables"
+          aby zaimportować/zsynchronizować te zmienne.
+   ============================================================================= */
+
+:root {
+
+  /* ── KOLORY MARKI ──────────────────────────────────────────────────────────
+     Trzy główne kolory identyfikujące tryby gry.
+     Zmień je, żeby zmienić cały klimat aplikacji.
+  --------------------------------------------------------------------------- */
+  --brand-red:    #ff5c54;   /* Prawda czy Wyzwanie */
+  --brand-yellow: #ffc857;   /* Czółko             */
+  --brand-teal:   #48b1c2;   /* Wypij Shota        */
+
+  /* ── KOLORY TRYBÓW GRY ─────────────────────────────────────────────────────
+     Każdy tryb ma swój kolor główny i kolor poświaty (glow).
+     "glow" to ciemniejsza wersja koloru używana w cieniach.
+  --------------------------------------------------------------------------- */
+  --color-truth-dare:        var(--brand-red);
+  --color-truth-dare-glow:   #e04840;
+
+  --color-czolko:            var(--brand-yellow);
+  --color-czolko-glow:       #e6b040;
+
+  --color-drink-if:          var(--brand-teal);
+  --color-drink-if-glow:     #3a9aaa;
+
+  /* ── KOLORY TŁA I POWIERZCHNI ──────────────────────────────────────────────
+     Hierarchia tła: background → surface → surface-raised
+  --------------------------------------------------------------------------- */
+  --color-background:        #0A0A1F;   /* Najciemniejszy — tło całej strony   */
+  --color-surface:           #1F1F3F;   /* Karty, panele                        */
+  --color-surface-raised:    #2a2a50;   /* Elementy nad kartami                 */
+
+  /* ── KOLORY TEKSTU ─────────────────────────────────────────────────────────
+     primary = główny tekst, secondary = pomocniczy/dimmed
+  --------------------------------------------------------------------------- */
+  --color-text-primary:      #E0E0FF;
+  --color-text-secondary:    #A0A0C0;
+  --color-text-on-brand:     #1a1a2e;   /* Tekst na kolorowych kartach (ciemny) */
+  --color-text-white:        #ffffff;
+
+  /* ── KOLORY STANU ──────────────────────────────────────────────────────────
+     Akcje pozytywne / negatywne
+  --------------------------------------------------------------------------- */
+  --color-success:           var(--brand-red);   /* Punkty zdobyte     */
+  --color-danger:            var(--brand-red);   /* Punkty utracone    */
+  --color-warning:           var(--brand-yellow);
+
+  /* ── SZKŁO (glassmorphism) ─────────────────────────────────────────────────
+     Styl "szklanej" karty używany w wielu miejscach.
+  --------------------------------------------------------------------------- */
+  --glass-bg:                rgba(31, 31, 63, 0.40);
+  --glass-border:            rgba(224, 224, 255, 0.10);
+  --glass-blur:              20px;
+
+  /* ── TYPOGRAFIA ────────────────────────────────────────────────────────────
+     Jeden font w całej aplikacji — Omnes.
+     Grubości: 500 (Medium) = treść, 700 (Bold) = nagłówki UI,
+               900 (Black) = wielkie tytuły ekranów
+  --------------------------------------------------------------------------- */
+  --font-family:             'Omnes', sans-serif;
+
+  --font-weight-body:        500;   /* Medium  — tekst treści              */
+  --font-weight-ui:          700;   /* Bold    — przyciski, etykiety       */
+  --font-weight-display:     900;   /* Black   — tytuły ekranów            */
+
+  --font-size-xs:            11px;  /* Metadane (liczba graczy, wiek)      */
+  --font-size-sm:            12px;  /* Podtytuły kart                      */
+  --font-size-base:          14px;  /* Tekst pomocniczy                    */
+  --font-size-md:            16px;  /* Tekst akcji, przyciski              */
+  --font-size-lg:            19px;  /* Tytuły kart trybów                  */
+  --font-size-xl:            21px;  /* Treść pytań                         */
+  --font-size-display:       24px;  /* Tytuły ekranów (WYBIERZ TRYB GRY)  */
+
+  /* ── ZAOKRĄGLENIA ──────────────────────────────────────────────────────────
+     Spójna skala zaokrągleń w całej aplikacji.
+  --------------------------------------------------------------------------- */
+  --radius-sm:               8px;   /* Małe elementy (pillsy, tagi)        */
+  --radius-md:               16px;  /* Przyciski, inputy                   */
+  --radius-lg:               24px;  /* Karty trybów gry                    */
+  --radius-xl:               32px;  /* Duże panele, modalne                */
+
+  /* ── ODSTĘPY ───────────────────────────────────────────────────────────────
+     Używaj tych zmiennych zamiast hardkodowanych pikseli.
+  --------------------------------------------------------------------------- */
+  --space-xs:                4px;
+  --space-sm:                8px;
+  --space-md:                16px;
+  --space-lg:                24px;
+  --space-xl:                32px;
+  --space-2xl:               48px;
+
+  /* ── ANIMACJE ──────────────────────────────────────────────────────────────
+     Standardowe czasy i easing dla przejść.
+  --------------------------------------------------------------------------- */
+  --duration-fast:           150ms;
+  --duration-base:           300ms;
+  --duration-slow:           500ms;
+  --easing-default:          ease;
+  --easing-spring:           cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── CIENIE I POŚWIATY ─────────────────────────────────────────────────────
+     Neonowe poświaty dla kart trybów.
+  --------------------------------------------------------------------------- */
+  --glow-truth-dare:
+    0 0 20px rgba(255, 92, 84, 0.40),
+    0 0 40px rgba(224, 72, 64, 0.20);
+
+  --glow-czolko:
+    0 0 20px rgba(255, 200, 87, 0.40),
+    0 0 40px rgba(230, 176, 64, 0.20);
+
+  --glow-drink-if:
+    0 0 20px rgba(72, 177, 194, 0.40),
+    0 0 40px rgba(58, 154, 170, 0.20);
+
+  /* ── ALIASY DLA SHADCN/UI ──────────────────────────────────────────────────
+     Te zmienne wymagane są przez shadcn/ui i Tailwind.
+     Nie zmieniaj ich nazw — zmień wartości jeśli chcesz.
+  --------------------------------------------------------------------------- */
+  --background:              var(--color-background);
+  --foreground:              var(--color-text-primary);
+
+  --card:                    var(--color-surface);
+  --card-foreground:         var(--color-text-primary);
+
+  --popover:                 var(--color-surface);
+  --popover-foreground:      var(--color-text-primary);
+
+  --primary:                 var(--brand-red);
+  --primary-foreground:      var(--color-text-white);
+
+  --secondary:               var(--color-surface);
+  --secondary-foreground:    var(--color-text-primary);
+
+  --muted:                   var(--color-surface);
+  --muted-foreground:        var(--color-text-secondary);
+
+  --accent:                  var(--brand-red);
+  --accent-foreground:       var(--color-text-white);
+
+  --destructive:             var(--brand-red);
+  --destructive-foreground:  var(--color-text-white);
+
+  --border:                  var(--glass-border);
+  --input:                   var(--glass-border);
+  --ring:                    var(--brand-red);
+
+  --radius:                  var(--radius-md);
+
+  /* Aliasy trybów gry dla Tailwind */
+  --truth-dare:              var(--color-truth-dare);
+  --never-have-i:            var(--color-czolko);
+  --drink-if:                var(--color-drink-if);
+}

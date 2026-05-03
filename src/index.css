@@ -1,0 +1,163 @@
+/* =============================================================================
+   DARE NIGHT — STYLE GLOBALNE
+   
+   Ten plik importuje tokeny i definiuje tylko klasy wielokrotnego użytku.
+   Nie hardkoduj tu kolorów ani rozmiarów — używaj zmiennych z tokens.css.
+   ============================================================================= */
+
+/* ── Importuj design tokeny ─────────────────────────────────────────────── */
+@import "./tokens.css";
+
+/* ── Fonty ──────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Omnes';
+  src: url('/fonts/Omnes Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Omnes';
+  src: url('/fonts/Omnes Black Italic.ttf') format('truetype');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Omnes';
+  src: url('/fonts/Omnes Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Omnes';
+  src: url('/fonts/Omnes Bold Italic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Omnes';
+  src: url('/fonts/Omnes Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Omnes';
+  src: url('/fonts/Omnes Medium Italic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── Tailwind ────────────────────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset i podstawy ────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply antialiased;
+    background:               var(--color-background);
+    color:                    var(--color-text-primary);
+    font-family:              var(--font-family);
+    font-weight:              var(--font-weight-body);
+    overflow:                 hidden;
+    height:                   100dvh;
+    -webkit-tap-highlight-color: transparent;
+    user-select:              none;
+    position:                 relative;
+  }
+
+  #root {
+    height:    100dvh;
+    overflow:  hidden;
+    position:  relative;
+    z-index:   1;
+  }
+
+  /* Ukryj scrollbar (PWA wygląda lepiej bez) */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width:    none;
+  }
+}
+
+/* ── Komponenty wielokrotnego użytku ─────────────────────────────────────── */
+@layer components {
+
+  /* Szklana karta (glassmorphism) */
+  .glass {
+    background:              var(--glass-bg);
+    backdrop-filter:         blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border:                  1px solid var(--glass-border);
+  }
+
+  /* Karty trybów gry — obramowanie + poświata kolorowa */
+  .game-card-truth-dare {
+    border:     2px solid var(--color-truth-dare);
+    box-shadow: var(--glow-truth-dare);
+    transition: all var(--duration-base) var(--easing-default);
+  }
+  .game-card-czolko {
+    border:     2px solid var(--color-czolko);
+    box-shadow: var(--glow-czolko);
+    transition: all var(--duration-base) var(--easing-default);
+  }
+  .game-card-drink-if {
+    border:     2px solid var(--color-drink-if);
+    box-shadow: var(--glow-drink-if);
+    transition: all var(--duration-base) var(--easing-default);
+  }
+
+  /* Gradient na tytułach ekranów (biały → jaśniejszy biały) */
+  .header-gradient {
+    background:              linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-text-white) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip:         text;
+  }
+
+  /* Pigułka z nazwą gracza */
+  .player-pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2;
+    background:       var(--glass-bg);
+    border:           1px solid var(--glass-border);
+    isolation:        isolate;
+    backface-visibility: hidden;
+  }
+
+  /* Pigułka wyboru trudności */
+  .difficulty-pill {
+    border-radius:        var(--radius-md);
+    transform:            translateZ(0);
+    backface-visibility:  hidden;
+    isolation:            isolate;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      box-shadow  var(--duration-fast) var(--easing-default),
+      background  var(--duration-fast) var(--easing-default),
+      color       var(--duration-fast) var(--easing-default),
+      transform   120ms              var(--easing-default);
+  }
+
+  /* Fix rendering przeglądarki dla interaktywnych elementów */
+  .game-card-truth-dare,
+  .game-card-czolko,
+  .game-card-drink-if,
+  button {
+    isolation:            isolate;
+    backface-visibility:  hidden;
+    overflow:             visible;
+  }
+}
